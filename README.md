@@ -19,3 +19,4 @@ AIP website, built with Astro and Tailwind CSS. Content comes from DatoCMS, and 
 | `npm run preview` | Preview the built site |
 | `npm run cms:check` | Test the DatoCMS connection |
 | `npm run cms:models` | Preview the DatoCMS models to create; add `-- --apply` to create them |
+| `npm run cms:content` | Preview the initial content to load as drafts; add `-- --apply` to load it |
