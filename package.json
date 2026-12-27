@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "cms:check": "node --env-file=.env scripts/check-datocms.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "cms:models": "node --env-file=.env scripts/setup-datocms-models.ts"
   },
   "dependencies": {
     "@datocms/cda-client": "^0.3.2",
@@ -22,6 +23,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@datocms/cma-client-node": "^6.12.0",
+    "@types/node": "^24.19.5",
     "typescript": "^6.0.3"
   }
 }
