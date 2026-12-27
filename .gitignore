@@ -1,0 +1,16 @@
+# build output
+dist/
+.astro/
+.netlify/
+
+# dependencies
+node_modules/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# logs / OS
+*.log
+.DS_Store
