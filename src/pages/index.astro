@@ -1,10 +1,68 @@
 ---
+import { StructuredText } from '@datocms/astro/StructuredText/WithoutSyntaxHighlighting';
+import Button from '../components/Button.astro';
+import ServiceList from '../components/ServiceList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getHome, getServicesOverview, getSiteSettings } from '../lib/content';
+
+const [home, overview, settings] = await Promise.all([
+  getHome(),
+  getServicesOverview(),
+  getSiteSettings(),
+]);
 ---
 
-<BaseLayout title="AIP">
-  <main class="mx-auto max-w-3xl px-6 py-24">
-    <h1 class="text-4xl font-bold text-brand">AIP</h1>
-    <p class="mt-4 text-lg">Site in development.</p>
-  </main>
+<BaseLayout description={home.heroText} seo={home.seo}>
+  <section class="bg-brand text-surface">
+    <div class="wrap relative py-20 sm:py-28 lg:py-32">
+      {/* The connected arc and star from the logo. */}
+      <svg
+        aria-hidden="true"
+        viewBox="-16 36 412 354"
+        class="absolute top-1/2 right-6 hidden w-84 -translate-y-1/2 opacity-30 xl:block"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="7"
+      >
+        <path d="M118 46A174 174 0 0 0 28 178M88 334A174 174 0 0 0 374 200"></path>
+        <g fill="currentColor" stroke="none">
+          <circle cx="88" cy="334" r="17"></circle>
+          <circle cx="248" cy="367" r="17"></circle>
+          <circle cx="374" cy="200" r="17"></circle>
+          <path d="m36 206 11 34h36l-29 21 11 34-29-21-29 21 11-34-29-21h36z"></path>
+        </g>
+      </svg>
+      <h1 class="max-w-[19ch] text-4xl leading-[1.1] font-extrabold sm:text-5xl lg:text-6xl">
+        {home.heroHeading}
+      </h1>
+      <p class="mt-7 max-w-[56ch] text-lg leading-relaxed sm:text-xl">{home.heroText}</p>
+      <Button href={settings.ctaLink} inverted class="mt-10 inline-block">{settings.ctaLabel}</Button>
+    </div>
+  </section>
+
+  {
+    home.featuredServices.length > 0 && (
+      <section class="wrap grid gap-10 py-20 sm:py-24 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <div>
+          <h2 class="text-3xl font-extrabold text-brand sm:text-4xl">{overview.heading}</h2>
+          <a
+            href="/services/"
+            class="mt-5 inline-block py-1 font-semibold text-accent underline underline-offset-4 hover:no-underline"
+          >
+            View all services
+          </a>
+        </div>
+        <ServiceList services={home.featuredServices} />
+      </section>
+    )
+  }
+
+  <section class="bg-tint">
+    <div class="wrap grid gap-8 py-20 sm:py-24 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <h2 class="text-3xl leading-tight font-extrabold text-brand sm:text-4xl">
+        {home.expertiseHeading}
+      </h2>
+      <div class="rich-text"><StructuredText data={home.expertiseText} /></div>
+    </div>
+  </section>
 </BaseLayout>

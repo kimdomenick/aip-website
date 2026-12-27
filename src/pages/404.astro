@@ -1,0 +1,12 @@
+---
+import Button from '../components/Button.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found">
+  <div class="wrap py-24 sm:py-32">
+    <h1 class="text-4xl font-extrabold text-brand sm:text-5xl">Page not found</h1>
+    <p class="mt-6 text-lg">This page may have moved, or the address may be mistyped.</p>
+    <Button href="/" class="mt-8 inline-block">Go to the home page</Button>
+  </div>
+</BaseLayout>

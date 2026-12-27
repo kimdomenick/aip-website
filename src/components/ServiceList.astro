@@ -1,0 +1,41 @@
+---
+import type { ServiceSummary } from '../lib/content';
+
+interface Props {
+  services: ServiceSummary[];
+  /** Match the heading level to where the list sits on the page. */
+  as?: 'h2' | 'h3';
+}
+
+const { services, as: Heading = 'h3' } = Astro.props;
+---
+
+<ul class="border-t border-brand/20">
+  {
+    services.map((service) => (
+      <li class="group relative grid grid-cols-[1fr_auto] gap-x-6 border-b border-brand/20 py-7">
+        <div>
+          <Heading class="text-xl font-bold text-brand sm:text-2xl">
+            <a
+              href={`/services/${service.slug}/`}
+              class="underline-offset-4 group-hover:underline after:absolute after:inset-0"
+            >
+              {service.title}
+            </a>
+          </Heading>
+          <p class="mt-2 max-w-[60ch] leading-relaxed">{service.summary}</p>
+        </div>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          class="mt-1.5 size-6 text-accent transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M4 12h15M13 6l6 6-6 6" />
+        </svg>
+      </li>
+    ))
+  }
+</ul>

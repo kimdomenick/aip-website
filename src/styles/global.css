@@ -1,10 +1,65 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/red-hat-display/wght.css';
+@import '@fontsource-variable/red-hat-text/wght.css';
 
 /* Brand tokens. Each one generates utilities, e.g. bg-brand, text-accent. */
 @theme {
   --color-brand: #07369c;
   --color-accent: #176b75;
   --color-tint: #e5f1f5;
-  --color-ink: #1a1a1a;
+  --color-ink: #1b2433;
   --color-surface: #ffffff;
+  --font-display: 'Red Hat Display Variable', system-ui, sans-serif;
+  --font-sans: 'Red Hat Text Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .bg-brand :focus-visible {
+    outline-color: var(--color-surface);
+  }
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.5rem;
+}
+
+/* Text written by editors in DatoCMS. */
+@utility rich-text {
+  max-width: 65ch;
+  font-size: 1.125rem;
+  line-height: 1.7;
+
+  & > * + * {
+    margin-top: 1.25rem;
+  }
+  & ul,
+  & ol {
+    padding-left: 1.5rem;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }

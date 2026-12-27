@@ -1,0 +1,26 @@
+---
+import type { SiteSettings } from '../lib/content';
+
+interface Props {
+  settings: SiteSettings;
+  white?: boolean;
+  class?: string;
+}
+
+const { settings, white = false, class: className } = Astro.props;
+const logo = white ? settings.logoWhite : settings.logo;
+---
+
+{
+  logo ? (
+    <img
+      src={`${logo.url}?h=192&auto=format`}
+      width={logo.width}
+      height={logo.height}
+      alt={logo.alt || settings.companyName}
+      class:list={['w-auto', className]}
+    />
+  ) : (
+    <span class="font-display text-xl font-bold">{settings.companyName}</span>
+  )
+}

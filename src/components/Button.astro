@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+  /** Use on blue backgrounds. */
+  inverted?: boolean;
+  class?: string;
+}
+
+const { href, inverted = false, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'rounded-sm px-6 py-3.5 text-center font-semibold transition-colors',
+    inverted ? 'bg-surface text-brand hover:bg-tint' : 'bg-brand text-surface hover:bg-accent',
+    // Keeps callers from fighting the default when they need to hide the button.
+    className ?? 'inline-block',
+  ]}
+>
+  <slot />
+</a>
