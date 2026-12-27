@@ -1,12 +1,24 @@
 ---
 import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { getSiteSettings, type Seo } from '../lib/content';
 
 interface Props {
-  title: string;
+  /** Page name; leave out on the home page. */
+  title?: string;
   description?: string;
+  /** Values from the page's SEO field, which take priority. */
+  seo?: Seo | null;
 }
 
-const { title, description } = Astro.props;
+const { title, description, seo } = Astro.props;
+const settings = await getSiteSettings();
+
+const pageTitle =
+  seo?.title || (title ? `${title} | ${settings.companyName}` : settings.companyName);
+const pageDescription = seo?.description || description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -14,14 +26,33 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     {/* Remove at launch: keeps the unfinished site out of search results. */}
     <meta name="robots" content="noindex" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <title>{pageTitle}</title>
+    {pageDescription && <meta name="description" content={pageDescription} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:url" content={canonical} />
+    {pageDescription && <meta property="og:description" content={pageDescription} />}
+    {
+      seo?.image && (
+        <meta property="og:image" content={`${seo.image.url}?w=1200&h=630&fit=crop&fm=jpg`} />
+      )
+    }
   </head>
-  <body class="bg-surface text-ink antialiased">
-    <slot />
+  <body class="flex min-h-dvh flex-col bg-surface font-sans text-ink antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-4 focus:text-brand"
+    >
+      Skip to main content
+    </a>
+    <Header settings={settings} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer settings={settings} />
   </body>
 </html>

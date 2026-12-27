@@ -1,0 +1,41 @@
+---
+import type { SiteSettings } from '../lib/content';
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  settings: SiteSettings;
+}
+
+const { settings } = Astro.props;
+const links = [
+  { label: 'Services', href: '/services/' },
+  { label: 'About', href: '/about/' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="border-b border-brand/15">
+  <div class="wrap flex items-center justify-between gap-4 py-4 sm:py-5">
+    <a href="/" class="shrink-0">
+      <Logo settings={settings} class="h-9 min-[360px]:h-11 sm:h-14" />
+    </a>
+    <nav aria-label="Main" class="flex items-center gap-5 sm:gap-8">
+      {
+        links.map(({ label, href }) => (
+          <a
+            href={href}
+            aria-current={path === href ? 'page' : undefined}
+            class:list={[
+              'border-b-2 py-2 font-semibold hover:border-accent',
+              path.startsWith(href) ? 'border-accent text-brand' : 'border-transparent',
+            ]}
+          >
+            {label}
+          </a>
+        ))
+      }
+      <Button href={settings.ctaLink} class="hidden lg:inline-block">{settings.ctaLabel}</Button>
+    </nav>
+  </div>
+</header>

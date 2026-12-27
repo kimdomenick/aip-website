@@ -17,9 +17,13 @@
     "cms:content": "node --env-file=.env scripts/load-datocms-content.ts"
   },
   "dependencies": {
+    "@datocms/astro": "^0.7.0",
     "@datocms/cda-client": "^0.3.2",
+    "@fontsource-variable/red-hat-display": "^6.0.0",
+    "@fontsource-variable/red-hat-text": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
+    "datocms-structured-text-utils": "^6.0.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

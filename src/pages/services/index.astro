@@ -1,0 +1,15 @@
+---
+import PageHeader from '../../components/PageHeader.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getServices, getServicesOverview } from '../../lib/content';
+
+const [page, services] = await Promise.all([getServicesOverview(), getServices()]);
+---
+
+<BaseLayout title={page.heading} description={page.intro} seo={page.seo}>
+  <PageHeader heading={page.heading} text={page.intro} />
+  <div class="wrap py-16 sm:py-20">
+    <ServiceList services={services} as="h2" />
+  </div>
+</BaseLayout>
