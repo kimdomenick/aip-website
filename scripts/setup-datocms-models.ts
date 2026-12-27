@@ -183,7 +183,7 @@ export const definitions: ModelDefinition[] = [
     ],
   },
   {
-    model: singlePage('Site settings', 'site_settings'),
+    model: singlePage('Site settings', 'site_configuration'),
     fields: () => [
       line('Company name', 'company_name'),
       image('Logo', 'logo', 'For light backgrounds.'),
