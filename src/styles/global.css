@@ -1,9 +1,10 @@
 @import 'tailwindcss';
 
-/* Brand tokens. Placeholder values until the real colors are supplied.
-   Each one generates utilities, e.g. bg-brand, text-ink. */
+/* Brand tokens. Each one generates utilities, e.g. bg-brand, text-accent. */
 @theme {
-  --color-brand: #1f4e79;
+  --color-brand: #07369c;
+  --color-accent: #176b75;
+  --color-tint: #e5f1f5;
   --color-ink: #1a1a1a;
   --color-surface: #ffffff;
 }
